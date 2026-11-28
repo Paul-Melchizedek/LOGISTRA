@@ -1,0 +1,12 @@
+com\logistra\inventory\repository\WarehouseRepository.class
+com\logistra\inventory\entity\Warehouse$WarehouseStatus.class
+com\logistra\inventory\entity\InventoryItem.class
+com\logistra\inventory\repository\LocationRepository.class
+com\logistra\inventory\repository\InventoryItemRepository.class
+com\logistra\inventory\entity\Location$LocationBuilder.class
+com\logistra\inventory\service\InventoryService.class
+com\logistra\inventory\entity\Warehouse.class
+com\logistra\inventory\entity\Location.class
+com\logistra\inventory\entity\InventoryItem$InventoryItemBuilder.class
+com\logistra\inventory\InventoryServiceApplication.class
+com\logistra\inventory\entity\Warehouse$WarehouseBuilder.class

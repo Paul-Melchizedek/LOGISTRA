@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8080/api/products
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "sku": "LAP-001",
+        "name": "Logistra Laptop",
+        "description": "High performance laptop",
+        "price": 1299.99,
+        "weight": 2.5,
+        "dimensions": "12x8x1"
+    }
+order: 2000

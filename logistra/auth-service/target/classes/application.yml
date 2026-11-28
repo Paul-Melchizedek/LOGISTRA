@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:h2:mem:logistra_auth_db
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+    show-sql: true
+
+eureka:
+  client:
+    enabled: false
+
+jwt:
+  # Using dummy key pairs for local development purposes. In production, use environment variables/Vault.
+  # RSA keys will be generated and managed inside the auth service.
+  expiration: 86400000

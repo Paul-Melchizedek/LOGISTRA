@@ -1,0 +1,10 @@
+com\logistra\order\entity\Order$OrderBuilder.class
+com\logistra\order\entity\Order.class
+com\logistra\order\entity\OrderItem.class
+com\logistra\order\OrderServiceApplication.class
+com\logistra\order\repository\OrderItemRepository.class
+com\logistra\order\client\InventoryClient.class
+com\logistra\order\entity\Order$OrderStatus.class
+com\logistra\order\entity\OrderItem$OrderItemBuilder.class
+com\logistra\order\repository\OrderRepository.class
+com\logistra\order\service\OrderService.class

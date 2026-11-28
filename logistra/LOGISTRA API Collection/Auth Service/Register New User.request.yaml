@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8080/api/auth/register
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+        "username": "manager1",
+        "email": "manager1@logistra.com",
+        "password": "secure123",
+        "firstName": "John",
+        "lastName": "Doe",
+        "role": "WAREHOUSE_MANAGER"
+    }
+order: 1000

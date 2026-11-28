@@ -1,0 +1,12 @@
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\dto\AuthDtos.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\security\UserDetailsImpl.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\DataInitializer.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\repository\RoleRepository.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\security\SecurityConfig.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\security\UserDetailsServiceImpl.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\controller\AuthController.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\repository\UserRepository.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\security\JwtService.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\AuthServiceApplication.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\entity\User.java
+C:\Users\paulm\Desktop\SOA-p\logistra\auth-service\src\main\java\com\logistra\auth\entity\Role.java

@@ -1,0 +1,12 @@
+com\logistra\product\repository\ProductRepository.class
+com\logistra\product\entity\Product.class
+com\logistra\product\repository\BrandRepository.class
+com\logistra\product\entity\Brand.class
+com\logistra\product\entity\Product$ProductStatus.class
+com\logistra\product\entity\Category.class
+com\logistra\product\entity\Product$ProductBuilder.class
+com\logistra\product\entity\Category$CategoryBuilder.class
+com\logistra\product\entity\Brand$BrandBuilder.class
+com\logistra\product\repository\CategoryRepository.class
+com\logistra\product\ProductServiceApplication.class
+com\logistra\product\controller\ProductController.class

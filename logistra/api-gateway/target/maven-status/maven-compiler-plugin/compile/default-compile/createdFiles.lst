@@ -1,0 +1,5 @@
+com\logistra\gateway\filter\AuthenticationFilter$Config.class
+com\logistra\gateway\filter\AuthenticationFilter.class
+com\logistra\gateway\ApiGatewayApplication.class
+com\logistra\gateway\filter\RouteValidator.class
+com\logistra\gateway\util\JwtUtil.class

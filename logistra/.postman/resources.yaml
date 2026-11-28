@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 51e4c126-cb1d-4bd7-850e-d60ce47a6ef4
+
+localResources:
+  collections:
+    - ../LOGISTRA API Collection
