@@ -16,6 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -59,13 +60,15 @@ public class AuthController {
                     .map(item -> item.getAuthority())
                     .collect(Collectors.toList());
 
-            return ResponseEntity.ok(new AuthDtos.AuthResponse(
+            AuthDtos.AuthResponse responseObj = new AuthDtos.AuthResponse(
                     jwt,
                     user.getId(),
                     user.getUsername(),
                     user.getEmail(),
                     roles
-            ));
+            );
+
+            return ResponseEntity.ok().body(responseObj);
         } catch (org.springframework.security.core.AuthenticationException e) {
             return ResponseEntity.status(401).body("Error: Invalid credentials (" + e.getMessage() + ")");
         }
@@ -96,25 +99,34 @@ public class AuthController {
             if (signUpRequest.getRole() != null && !signUpRequest.getRole().trim().isEmpty()) {
                 try {
                     Role.RoleType rt = Role.RoleType.valueOf(signUpRequest.getRole().toUpperCase());
-                    userRole = roleRepository.findByName(rt)
-                            .orElseGet(() -> roleRepository.save(Role.builder().name(rt).build()));
+                    Optional<Role> roleOpt = roleRepository.findByName(rt);
+                    if (roleOpt.isPresent()) {
+                        userRole = roleOpt.get();
+                    } else {
+                        Role newRole = new Role(rt);
+                        userRole = roleRepository.save(newRole);
+                    }
                 } catch (IllegalArgumentException e) {
-                     return ResponseEntity.badRequest().body("Error: Invalid role provided!");
+                    return ResponseEntity.badRequest().body("Error: Invalid role provided!");
                 }
             } else {
-                 userRole = roleRepository.findByName(Role.RoleType.VIEWER)
-                        .orElseGet(() -> roleRepository.save(Role.builder().name(Role.RoleType.VIEWER).build()));
+                Optional<Role> roleOpt = roleRepository.findByName(Role.RoleType.VIEWER);
+                if (roleOpt.isPresent()) {
+                    userRole = roleOpt.get();
+                } else {
+                    Role newRole = new Role(Role.RoleType.VIEWER);
+                    userRole = roleRepository.save(newRole);
+                }
             }
 
-            User user = User.builder()
-                    .username(signUpRequest.getUsername())
-                    .email(signUpRequest.getEmail())
-                    .password(passwordEncoder.encode(signUpRequest.getPassword()))
-                    .firstName(signUpRequest.getFirstName())
-                    .lastName(signUpRequest.getLastName())
-                    .active(true)
-                    .roles(Set.of(userRole))
-                    .build();
+            User user = new User();
+            user.setUsername(signUpRequest.getUsername());
+            user.setEmail(signUpRequest.getEmail());
+            user.setPassword(passwordEncoder.encode(signUpRequest.getPassword()));
+            user.setFirstName(signUpRequest.getFirstName());
+            user.setLastName(signUpRequest.getLastName());
+            user.setActive(true);
+            user.setRoles(Set.of(userRole));
 
             userRepository.save(user);
 

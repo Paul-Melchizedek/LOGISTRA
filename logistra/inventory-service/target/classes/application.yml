@@ -1,11 +1,11 @@
 server:
-  port: 8081
+  port: 8083
 
 spring:
   application:
-    name: auth-service
+    name: inventory-service
   datasource:
-    url: jdbc:h2:mem:logistra_auth_db
+    url: jdbc:h2:mem:logistra_inventory_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
     username: sa
     password: password
     driver-class-name: org.h2.Driver
@@ -21,8 +21,3 @@ spring:
 eureka:
   client:
     enabled: false
-
-jwt:
-  # Using dummy key pairs for local development purposes. In production, use environment variables/Vault.
-  # RSA keys will be generated and managed inside the auth service.
-  expiration: 86400000

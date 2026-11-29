@@ -9,6 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
 import java.util.Set;
 
 @Component
@@ -29,26 +30,26 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) throws Exception {
         // Initialize Roles
         for (Role.RoleType roleType : Role.RoleType.values()) {
-            roleRepository.findByName(roleType).orElseGet(() -> {
-                Role newRole = new Role();
-                newRole.setName(roleType);
-                return roleRepository.save(newRole);
-            });
+            Optional<Role> roleOpt = roleRepository.findByName(roleType);
+            if (!roleOpt.isPresent()) {
+                Role newRole = new Role(roleType);
+                roleRepository.save(newRole);
+            }
         }
 
         // Initialize Super Admin
         if (!userRepository.existsByEmail("admin@logistra.com")) {
             Role adminRole = roleRepository.findByName(Role.RoleType.SUPER_ADMIN).orElseThrow();
             
-            User admin = User.builder()
-                    .username("admin")
-                    .email("admin@logistra.com")
-                    .password(passwordEncoder.encode("admin123"))
-                    .firstName("System")
-                    .lastName("Administrator")
-                    .active(true)
-                    .roles(Set.of(adminRole))
-                    .build();
+            User admin = new User();
+            admin.setUsername("admin");
+            admin.setEmail("admin@logistra.com");
+            admin.setPassword(passwordEncoder.encode("admin123"));
+            admin.setFirstName("System");
+            admin.setLastName("Administrator");
+            admin.setActive(true);
+            admin.setRoles(Set.of(adminRole));
+
             userRepository.save(admin);
             System.out.println("Default Super Admin created: admin@logistra.com / admin123");
         }
